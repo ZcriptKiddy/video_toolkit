@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 py-5 sm:px-6 lg:px-8">
+  <header class="mb-5 flex flex-col gap-4 border-b border-white/10 pb-5 md:flex-row md:items-center md:justify-between">
+    <div>
+      <p class="text-sm font-medium uppercase text-fuchsia-300">Peritaje digital audiovisual</p>
+      <h1 class="mt-2 text-3xl font-semibold tracking-normal text-white md:text-4xl">{{ app_name }}</h1>
+      <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
+        {{ app_subtitle }}
+      </p>
+    </div>
+    <div class="service-badge">
+      <span class="service-dot"></span>
+      <div>
+        <p class="text-sm font-medium text-white">Estado: Activo</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="grid flex-1 gap-5 lg:grid-cols-[280px_1fr]">
+    <aside class="h-fit rounded-lg border border-white/10 bg-forensic-panel/90 p-2 shadow-glow">
+      <nav class="grid gap-2" aria-label="Modulos forenses">
+        <button class="tab-button active" type="button" data-tab-target="convertidor">
+          <span class="tab-icon">CV</span>
+          <span>
+            <strong>Conversión forense</strong>
+            <small>Normalización AVI y audio</small>
+          </span>
+        </button>
+        <button class="tab-button" type="button" data-tab-target="recorte">
+          <span class="tab-icon">RV</span>
+          <span>
+            <strong>Recorte técnico</strong>
+            <small>Extracción de segmentos</small>
+          </span>
+        </button>
+        <button class="tab-button" type="button" data-tab-target="audio">
+          <span class="tab-icon">TR</span>
+          <span>
+            <strong>Transcripción</strong>
+            <small>Audio a evidencia TXT</small>
+          </span>
+        </button>
+        <button class="tab-button" type="button" data-tab-target="pixeles">
+          <span class="tab-icon">PX</span>
+          <span>
+            <strong>Variación visual</strong>
+            <small>ROI y eventos</small>
+          </span>
+        </button>
+      </nav>
+    </aside>
+
+    <div class="min-w-0">
+      <section id="convertidor" class="tab-panel active">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Modulo 01</p>
+            <h2>Conversión de Evidencia de Video</h2>
+          </div>
+          <span class="status-pill">FFmpeg</span>
+        </div>
+        <form class="tool-grid" id="converter-form">
+          <label class="field-block">
+            <span>Video de entrada</span>
+            <input type="file" name="video" accept=".mp4,.dav,.mov,.asf,.mkv,.wmv,.avi" required>
+          </label>
+          <div class="option-line">
+            <label><input type="checkbox" name="convert_to_avi" checked> Convertir a AVI</label>
+            <label><input type="checkbox" name="extract_audio"> Extraer audio MP3</label>
+          </div>
+          <button class="primary-action" type="submit">Iniciar conversion</button>
+        </form>
+        <div class="progress-wrap">
+          <div class="progress-meta"><span>Progreso</span><span data-progress-label="convertidor">0%</span></div>
+          <div class="progress-track"><div data-progress-bar="convertidor" class="progress-bar"></div></div>
+          <p class="job-message" data-progress-message="convertidor">Esperando archivo.</p>
+        </div>
+        <div class="output-list" data-output-list="convertidor" hidden></div>
+      </section>
+
+      <section id="recorte" class="tab-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Modulo 02</p>
+            <h2>Recorte Técnico de Video</h2>
+          </div>
+          <span class="status-pill">AVI a AVI</span>
+        </div>
+        <form class="tool-grid" id="trimmer-form">
+          <label class="field-block">
+            <span>Video AVI</span>
+            <input type="file" name="video" accept=".avi" required>
+          </label>
+          <div class="time-editor-grid" data-time-editors>
+            <input type="hidden" name="start_time" value="">
+            <input type="hidden" name="end_time" value="">
+            <div class="time-editor" data-time-editor="start">
+              <span>Inicio</span>
+              <div class="time-segments" data-time-segments="start"></div>
+              <p data-time-label="start">00:00:00</p>
+            </div>
+            <div class="time-editor" data-time-editor="end">
+              <span>Fin</span>
+              <div class="time-segments" data-time-segments="end"></div>
+              <p data-time-label="end">00:00:00</p>
+            </div>
+          </div>
+          <p class="region-readout" data-video-duration-readout="recorte">Duración: pendiente de cargar video.</p>
+          <button class="primary-action" type="submit">Iniciar recorte</button>
+        </form>
+        <div class="progress-wrap">
+          <div class="progress-meta"><span>Progreso</span><span data-progress-label="recorte">0%</span></div>
+          <div class="progress-track"><div data-progress-bar="recorte" class="progress-bar"></div></div>
+          <p class="job-message" data-progress-message="recorte">Esperando video AVI.</p>
+        </div>
+        <div class="output-list" data-output-list="recorte" hidden></div>
+      </section>
+
+      <section id="audio" class="tab-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Modulo 03</p>
+            <h2>Transcripción Local de Audio</h2>
+          </div>
+          <span class="status-pill">STT local</span>
+        </div>
+        <form class="tool-grid" id="transcription-form">
+          <label class="field-block">
+            <span>Audio MP3</span>
+            <input type="file" name="audio" accept=".mp3" required>
+          </label>
+          <button class="primary-action" type="submit">Iniciar transcripcion</button>
+        </form>
+        <div class="progress-wrap">
+          <div class="progress-meta"><span>Progreso</span><span data-progress-label="audio">0%</span></div>
+          <div class="progress-track"><div data-progress-bar="audio" class="progress-bar"></div></div>
+          <p class="job-message" data-progress-message="audio">Esperando audio MP3.</p>
+        </div>
+        <div class="output-list" data-output-list="audio" hidden></div>
+      </section>
+
+      <section id="pixeles" class="tab-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Modulo 04</p>
+            <h2>Detección de Variación de Píxeles</h2>
+          </div>
+          <span class="status-pill">OpenCV</span>
+        </div>
+        <form class="tool-grid" id="pixel-reference-form">
+          <label class="field-block">
+            <span>Video de analisis</span>
+            <input type="file" name="video" accept=".mp4,.dav,.mov,.asf,.mkv,.wmv,.avi" required>
+          </label>
+          <button class="primary-action" type="submit">Cargar video y referencias</button>
+        </form>
+
+        <div class="reference-frames" id="pixel-reference-options" hidden></div>
+        <div class="frame-preview" id="pixel-frame-stage">
+          <img id="pixel-reference-image" alt="Frame de referencia" hidden>
+          <div id="pixel-selection" class="selection-box" hidden></div>
+          <span id="pixel-frame-empty">Frame de referencia</span>
+        </div>
+
+        <form class="tool-grid hidden" id="pixel-detection-form">
+          <label class="field-block">
+            <span>Porcentaje de busqueda</span>
+            <input type="range" name="search_percent" min="1" max="100" value="100" data-search-percent>
+            <small class="field-hint"><strong data-search-percent-label>100%</strong> maxima sensibilidad</small>
+          </label>
+          <p class="region-readout" id="pixel-region-readout">Selecciona una region sobre el frame.</p>
+          <button class="primary-action" type="submit">Detectar cambios</button>
+        </form>
+
+        <div class="progress-wrap">
+          <div class="progress-meta"><span>Progreso</span><span data-progress-label="pixeles">0%</span></div>
+          <div class="progress-track"><div data-progress-bar="pixeles" class="progress-bar"></div></div>
+          <p class="job-message" data-progress-message="pixeles">Esperando frame de referencia.</p>
+        </div>
+        <div class="output-list" data-output-list="pixeles" hidden></div>
+      </section>
+    </div>
+  </section>
+</main>
+{% endblock %}

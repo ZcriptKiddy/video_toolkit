@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ app_name }}</title>
+    <meta name="application-name" content="{{ app_name }}">
+    <meta name="description" content="{{ app_subtitle }}">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', path='/favicon.svg') }}?v={{ version }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}?v={{ version }}">
+  </head>
+  <body class="min-h-screen bg-forensic-bg text-slate-100 antialiased">
+    <div class="app-shell min-h-screen">
+      {% block content %}{% endblock %}
+    </div>
+    <script src="{{ url_for('static', path='/js/app.js') }}?v={{ version }}"></script>
+  </body>
+</html>

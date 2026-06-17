@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Runtime data
+logs/
+*.log
+storage/inputs/*
+storage/outputs/*
+storage/temp/*
+outputs/*
+!storage/inputs/.gitkeep
+!storage/outputs/.gitkeep
+!storage/temp/.gitkeep
+!outputs/.gitkeep
+
+# Local speech and vision models
+models/whisper/*
+models/vosk/*
+models/yolo/*
+!models/whisper/.gitkeep
+!models/vosk/.gitkeep
+!models/yolo/.gitkeep
+
+# OS/editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Distribution artifacts
+dist/
+build/
+*.zip
+*.rar
+*.7z

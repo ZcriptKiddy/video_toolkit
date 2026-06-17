@@ -1,0 +1,17 @@
+services:
+  video_toolkit:
+    build:
+      context: .
+      args:
+        DOWNLOAD_YOLO: "true"
+    container_name: video_toolkit
+    ports:
+      - "8000:8000"
+    environment:
+      YOLO_CONFIG_DIR: /app/storage/temp/ultralytics
+      ULTRALYTICS_CONFIG_DIR: /app/storage/temp/ultralytics
+      ULTRALYTICS_HUB: "False"
+    volumes:
+      - ./outputs:/app/outputs
+      - ./storage:/app/storage
+    restart: unless-stopped
