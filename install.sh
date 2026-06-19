@@ -44,4 +44,4 @@ fi
 
 echo
 echo "Instalacion finalizada."
-echo "Ejecuta ./run.sh y abre http://127.0.0.1:8000"
+echo "Ejecuta ./run.sh y abre http://127.0.0.1:8001"

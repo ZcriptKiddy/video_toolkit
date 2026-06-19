@@ -62,6 +62,6 @@ if errorlevel 1 (
 
 echo.
 echo Instalacion finalizada.
-echo Ejecuta run.bat y abre http://127.0.0.1:8000
+echo Ejecuta run.bat y abre http://127.0.0.1:8001
 
 endlocal

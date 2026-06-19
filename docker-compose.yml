@@ -6,7 +6,7 @@ services:
         DOWNLOAD_YOLO: "true"
     container_name: video_toolkit
     ports:
-      - "8000:8000"
+      - "8001:8001"
     environment:
       YOLO_CONFIG_DIR: /app/storage/temp/ultralytics
       ULTRALYTICS_CONFIG_DIR: /app/storage/temp/ultralytics

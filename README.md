@@ -90,7 +90,7 @@ run.bat
 Abrir:
 
 ```text
-http://127.0.0.1:8000
+http://127.0.0.1:8001
 ```
 
 ## Instalacion en Linux
@@ -106,7 +106,7 @@ chmod +x install.sh run.sh
 Abrir:
 
 ```text
-http://127.0.0.1:8000
+http://127.0.0.1:8001
 ```
 
 ## Instalacion manual
@@ -119,7 +119,7 @@ python -m venv .venv
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python scripts\install_yolo.py --skip-pip
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
 ```
 
 Linux:
@@ -130,7 +130,7 @@ python3 -m venv .venv
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python scripts/install_yolo.py --skip-pip
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
 ```
 
 ## Modelos YOLO locales gratuitos
@@ -185,7 +185,7 @@ docker compose up --build
 Abrir:
 
 ```text
-http://127.0.0.1:8000
+http://127.0.0.1:8001
 ```
 
 El contenedor instala FFmpeg dentro de la imagen. Por defecto intenta descargar el modelo YOLO durante el build. Si ya tienes el modelo en `models/yolo`, tambien puede copiarse desde el contexto local.
@@ -225,4 +225,3 @@ No subas `.env` a GitHub. Usa `.env.example` como referencia.
 - Los resultados se guardan por defecto en `outputs`.
 - Los archivos cargados temporalmente se guardan en `storage`.
 - Para CUDA instala PyTorch compatible con tu version de CUDA antes de ejecutar la app, o usa `scripts/install_yolo.py --cuda cu121`.
-

@@ -26,6 +26,6 @@ RUN mkdir -p storage/inputs storage/outputs storage/temp outputs models/yolo mod
 ARG DOWNLOAD_YOLO=true
 RUN if [ "$DOWNLOAD_YOLO" = "true" ]; then python scripts/install_yolo.py --skip-pip; fi
 
-EXPOSE 8000
+EXPOSE 8001
 
-CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001"]

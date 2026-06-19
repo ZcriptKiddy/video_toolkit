@@ -20,7 +20,7 @@ converter_service = VideoConverterService(job_store)
 async def converter_jobs_help() -> dict[str, str]:
     return {
         "status": "ok",
-        "message": "Esta ruta recibe archivos desde la pantalla principal. Abre http://127.0.0.1:8000/ para usar el convertidor.",
+        "message": "Esta ruta recibe archivos desde la pantalla principal. Abre http://127.0.0.1:8001/ para usar el convertidor.",
     }
 
 

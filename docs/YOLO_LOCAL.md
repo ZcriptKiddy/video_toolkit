@@ -119,19 +119,19 @@ Salidas:
 Estado de modelos:
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:8000/api/yolo/models/status
+Invoke-RestMethod http://127.0.0.1:8001/api/yolo/models/status
 ```
 
 Descargar modelo inicial:
 
 ```powershell
-Invoke-RestMethod -Method Post http://127.0.0.1:8000/api/yolo/models/download
+Invoke-RestMethod -Method Post http://127.0.0.1:8001/api/yolo/models/download
 ```
 
 Crear job con archivo:
 
 ```powershell
-curl.exe -X POST http://127.0.0.1:8000/api/yolo/jobs `
+curl.exe -X POST http://127.0.0.1:8001/api/yolo/jobs `
   -F "media=@C:\ruta\video.mp4" `
   -F "output_dir=C:\Resultados\Caso-001" `
   -F "confidence=0.25" `
@@ -143,7 +143,7 @@ curl.exe -X POST http://127.0.0.1:8000/api/yolo/jobs `
 Crear job con RTSP:
 
 ```powershell
-curl.exe -X POST http://127.0.0.1:8000/api/yolo/jobs `
+curl.exe -X POST http://127.0.0.1:8001/api/yolo/jobs `
   -F "source_url=rtsp://usuario:password@192.168.1.50:554/stream1" `
   -F "output_dir=C:\Resultados\Caso-001" `
   -F "max_frames=300" `
@@ -155,7 +155,7 @@ Si `output_dir` se omite, el sistema guarda los resultados en `outputs`.
 Consultar job:
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:8000/api/yolo/jobs/ID_DEL_JOB
+Invoke-RestMethod http://127.0.0.1:8001/api/yolo/jobs/ID_DEL_JOB
 ```
 
 Descargar salidas:
